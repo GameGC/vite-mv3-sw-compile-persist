@@ -9,6 +9,9 @@
 [![Vite](https://img.shields.io/badge/Vite-%E2%89%A58.0-646CFF?logo=vite&logoColor=white)](https://vitejs.dev)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/mv3/)
 [![Tests](https://img.shields.io/badge/tests-66%20passing-3fb950)](#-quality)
+[![Vite Plugin Registry](https://registry.vite.dev/api/badges?package=vite-mv3-sw-compile-persist&tool=vite)](https://registry.vite.dev/plugins?q=vite-mv3-sw-compile-persist)
+[![Rollup](https://registry.vite.dev/api/badges?package=vite-mv3-sw-compile-persist&tool=rollup)](https://registry.vite.dev/plugins?q=vite-mv3-sw-compile-persist)
+[![CRXJS](https://img.shields.io/badge/%40crxjs%2Fvite--plugin-compatible-blueviolet)](#-compatibility)
 
 </div>
 <small><sub>
@@ -156,6 +159,22 @@ setTimeout(cleanup, 5 * 60_000);
 
 ---
 
+## 🧩 Compatibility
+
+The plugin only uses the standard `resolveId`, `load` and `transform` hooks, so it does not care which setup builds your background entry.
+
+| Build setup | Status | Notes |
+| --- | --- | --- |
+| Vite **≥ 8** | ✅ Supported | Peer dependency; the simplest setup. |
+| [`@crxjs/vite-plugin`](https://github.com/crxjs/chrome-extension-tools) | ✅ Supported | CRXJS resolves the manifest and the background entry; this plugin rewrites that entry before it lands in `dist`. Add it next to `crx({ manifest })`. |
+| `vite-plugin-web-extension` | ✅ Supported | Same model — the background entry goes through the Vite build. |
+| Bare Rollup 4 | ✅ Background chunk only | No dev server and no HMR; those are Vite features. |
+| Rolldown | ❓ Untested | Not verified yet. |
+
+Listed in the official [Vite Plugin Registry](https://registry.vite.dev/plugins?q=vite-mv3-sw-compile-persist).
+
+---
+
 ## ⚙️ Configuration
 
 Every option is optional. Sensible defaults ship out of the box.
@@ -225,6 +244,7 @@ npm test
 ## 📋 Requirements
 
 - Vite **≥ 8.0**
+- Any setup that puts the background entry through Vite: bare Vite, `@crxjs/vite-plugin`, or `vite-plugin-web-extension`
 - A Chrome (or Chromium) **Manifest V3** extension
 - `manifest.json` permissions: `"storage"` (always) and `"alarms"` (for long timers); `"offscreen"` only if you choose `keepaliveStrategy: 'offscreen'`.
 
