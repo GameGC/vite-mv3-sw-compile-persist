@@ -201,6 +201,13 @@ At build time the plugin runs three passes over your background entry:
 
 Nothing runs unless your background worker actually restarts — the common path stays fast.
 
+### Why this is a Vite-only plugin
+
+The plugin only uses standard hooks (`resolveId`, `load`, `transform`): it rewrites the background entry Vite emits before it lands in `dist`, and it does not touch private Vite APIs.
+
+It is Vite-first because Vite is how the MV3 background entry gets built — directly, or through `@crxjs/vite-plugin` or `vite-plugin-web-extension` — and `vite >= 8` is a peer dependency. If you already produce an MV3 background chunk in a bare Rollup build, it can run there too.
+
+
 ---
 
 ## ✅ Quality
@@ -225,7 +232,7 @@ npm test
 
 ## 🤝 Contributing
 
-Issues and PRs welcome! If this plugin saved you from MV3 state hell, **drop a ⭐** — it genuinely helps others find it.
+Issues and PRs welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md) for the flow. If this plugin saved you from MV3 state hell, **drop a ⭐** — it genuinely helps others find it.
 
 **GitHub:** https://github.com/GameGC/vite-mv3-sw-compile-persist
 
