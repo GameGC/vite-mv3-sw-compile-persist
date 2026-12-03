@@ -1,10 +1,11 @@
 {
   "name": "vite-mv3-sw-compile-persist",
-  "version": "0.1.2",
-  "description": "Vite Chrome MV3 background service worker state (variables & timers) across restarts — automatically, persist state across SW restarts via chrome.storage.session and chrome.alarms",
+  "version": "0.1.3",
+  "description": "Vite plugin that persists Chrome MV3 background service worker state and timers across restarts; works with @crxjs/vite-plugin.",
   "keywords": [
     "vite",
     "vite-plugin",
+    "crxjs",
     "rollup",
     "chrome-extension",
     "browser-extension",
@@ -26,6 +27,23 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/GameGC/vite-mv3-sw-compile-persist.git"
+  },
+  "$schema": "https://raw.githubusercontent.com/vitejs/vite-plugin-registry/refs/heads/main/data/schema/extended-package-json.schema.json",
+  "compatiblePackages": {
+    "schemaVersion": 1,
+    "vite": {
+      "type": "compatible",
+      "versions": ">=8.0.0",
+      "note": "Works directly, or through @crxjs/vite-plugin or vite-plugin-web-extension."
+    },
+    "rollup": {
+      "type": "compatible",
+      "versions": "^4.0.0",
+      "note": "Background chunk only; dev-server HMR is Vite-only."
+    },
+    "rolldown": {
+      "type": "unknown"
+    }
   },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
